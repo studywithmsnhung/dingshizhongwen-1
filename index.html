@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顶石中文 - Capstone Chinese (HSK 7-9)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        zh: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: { 50: '#F5FCFB', 100: '#EAF8F5', 200: '#DCEEEA', 500: '#3BB29D', 600: '#2A9A86', 700: '#207C6B', 800: '#156052' },
+                        ink: { 50: '#F8F9FA', 100: '#F1F3F5', 200: '#E9ECEF', 400: '#CED4DA', 500: '#ADB5BD', 600: '#868E96', 700: '#495057', 900: '#212529' },
+                        surface: '#FCFDFD'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FCFDFD; color: #212529; overflow: hidden; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CED4DA; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ADB5BD; }
+
+        .text-content p {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #212529;
+            margin-bottom: 1.25rem;
+            text-indent: 2em;
+            text-align: justify;
+        }
+
+        ruby { ruby-align: center; ruby-position: over; }
+        rt {
+            font-family: 'Inter', sans-serif; font-size: 0.65rem; color: #2A9A86;
+            font-weight: 500; user-select: none; line-height: 1; opacity: 0; transition: opacity 0.3s;
+        }
+        .mode-learning rt { opacity: 1; }
+        .mode-reading ruby { ruby-position: under; }
+        .mode-reading rt { display: none; }
+
+        .highlight-word {
+            color: #2A9A86; font-weight: 600; border-bottom: 1px dashed #2A9A86;
+            cursor: pointer; padding-bottom: 2px; transition: all 0.2s;
+        }
+        .highlight-word:hover { background-color: #EAF8F5; }
+
+        .blur-reveal { transition: all 0.3s ease; }
+        .mode-review .blur-reveal:not(.revealed) {
+            color: transparent !important; text-shadow: 0 0 10px rgba(33, 37, 41, 0.4);
+            background-color: #EAF8F5; border-radius: 4px; cursor: pointer; user-select: none;
+        }
+        .mode-review .blur-reveal:not(.revealed):hover {
+            text-shadow: 0 0 6px rgba(33, 37, 41, 0.5); background-color: #DCEEEA;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // --- DATA SCHEMA (Updated from PDF) ---
+        const database = {
+            courseMetadata: { title: "顶石中文 - Capstone Chinese", level: "HSK 7-9" },
+            units: [
+                {
+                    id: "u1", title: "第1单元 教育篇",
+                    lessons: [
+                        {
+                            id: "u1-l1", title: "课文一：没有高考,你怎么拼得过富二代?",
+                            sections: [
+                                {
+                                    id: "u1-l1-s1", type: "pre-reading", title: "课前思考 (Khởi động)", icon: "lightbulb",
+                                    content: [
+                                        "1. 你觉得考生选择大学、报考志愿时，会考虑哪些因素？",
+                                        "2. 在你们国家，进入大学的途径有哪些？",
+                                        "3. 你知道中国的大学考试曾中断过吗？原因是什么？后来又为什么恢复？"
+                                    ]
+                                },
+                                {
+                                    id: "u1-l1-s2", type: "text", title: "课文正文 (Bài khóa)", icon: "book-open-text",
+                                    content: `
+                                        <h2 class="text-2xl font-bold font-zh mb-8 text-ink-900 text-center !indent-0">没有高考你拼得过富二代吗？</h2>
+                                        <p><ruby class='highlight-word' data-word='按说'>按说<rt>ànshuō</rt></ruby>这样的说法<ruby class='highlight-word' data-word='未免'>未免<rt>wèimiǎn</rt></ruby>过于绝对，却是非常现实的话题，可换一个角度，你说我能不知道高考有多少毛病和问题吗？1977年9月，中国教育部决定恢复停止了十余年的大学招生考试，这恢复的不只是高考，更是几代中国人对于公平、<ruby class='highlight-word' data-word='尊严'>尊严<rt>zūnyán</rt></ruby>的梦想。</p>
+                                        <p>中国<ruby class='highlight-word' data-word='历来'>历来<rt>lìlái</rt></ruby><ruby class='highlight-word' data-word='流传'>流传<rt>liúchuán</rt></ruby>着一句话：“国家兴亡，<ruby class='highlight-word' data-word='匹夫有责'>匹夫有责<rt>pǐfū yǒu zé</rt></ruby>。”我觉得有了“恢复高考”这事，应该<ruby class='highlight-word' data-word='稍稍'>稍稍<rt>shāoshāo</rt></ruby>对前面的话加以<ruby class='highlight-word' data-word='改动'>改动<rt>gǎidòng</rt></ruby>：“国家兴亡，学子有路，匹夫有责”。80年代的高考和当代高考概念是不一样的，当年我所有的科目都是满分，我报考学校的第一志愿就是北京广播学院，第二志愿是武汉大学，第三志愿是北京大学。</p>
+                                        <p>后来我经常和我爱人开玩笑，她是镇江文科状元，明明能够去中国所有的名牌学校，但是<ruby class='highlight-word' data-word='偏偏'>偏偏<rt>piānpiān</rt></ruby><ruby class='highlight-word' data-word='莫名其妙'>莫名其妙<rt>mòmíngqímiào</rt></ruby>地报考了北京广播学院。这<ruby class='highlight-word' data-word='反倒'>反倒<rt>fǎndào</rt></ruby>说明，那个时候大家更多的是挑选自己想去的学校和专业，不像今天已经变成了不管学生喜不喜欢，必须要去某所高校的现象。</p>
+                                        <p>对于部分高考名校，我<ruby class='highlight-word' data-word='持'>持<rt>chí</rt></ruby>中立态度，不一定<ruby class='highlight-word' data-word='赞赏'>赞赏<rt>zànshǎng</rt></ruby>，但是也不便于直接批评。毛坦厂我们做了两期的节目，回来改变了我的态度。很多官家子弟、<ruby class='highlight-word' data-word='富二代'>富家子弟<rt>fùjiā zǐdì</rt></ruby><ruby class='highlight-word' data-word='费尽心机'>费尽心机<rt>fèijìn-xīnjī</rt></ruby>找人把孩子送到竞争<ruby class='highlight-word' data-word='门槛'>门槛<rt>ménkǎn</rt></ruby>较高的高考名校，而那些没有一定的财富、权力的家庭根本进不去这些学校的大门。然而毛坦厂中学<ruby class='highlight-word' data-word='并非'>并非<rt>bìngfēi</rt></ruby>如此，毛坦厂相当多的学生是打工者的孩子，把院墙外柳树当神树祭拜的，都不是富裕的父母。</p>
+                                        <p>毛坦厂中学的背后是非常卑微的家庭，父亲在外打工，母亲<ruby class='highlight-word' data-word='轮流'>轮流<rt>lúnliú</rt></ruby>给三四个孩子做饭。孩子出发去参加高考时，上万人守着大客车，这些孩子身上<ruby class='highlight-word' data-word='寄托'>寄托<rt>jìtuō</rt></ruby>着一个又一个非常普通甚至卑微的家庭梦想。</p>
+                                        <p>把高考作为人生梦想是可喜和值得鼓励的，无论如何我都做不出任何<ruby class='highlight-word' data-word='嘲讽'>嘲讽<rt>cháofěng</rt></ruby>毛坦厂中学的事情。可能这里有很多我们不一定认同的涉及到教育<ruby class='highlight-word' data-word='体制'>体制<rt>tǐzhì</rt></ruby>、应试教育的东西，但是我愿意用温情去面对这样的事情。更重要的是，我祝福这些普通的家庭，希望高考能改变他们的命运。</p>
+                                        <p>回想1985年的时候，我们班同学在高考留言板上的留言，如果按现在的话来说，更多应该是谈高考、谈梦想，相反的是，那个时候更多谈人生，其中谈发财、物质只有一两个，少之又少。</p>
+                                        <p>我们没有任何的<ruby class='highlight-word' data-word='门路'>门路<rt>ménlù</rt></ruby>，我母亲就是一名普通的老师，父亲在76年就去世了。当年在北京我没有亲戚和熟悉的<ruby class='highlight-word' data-word='人脉'>人脉<rt>rénmài</rt></ruby>，但我走到今天，却没有为找工作、调转岗位送过一次礼，不也走到今天了吗？如果现在的年轻人说生活中有很多糟糕的东西，当然有。但是要去相信还有另外一种方式能够改变命运，那就是高考。如果你不用分数考出去，家里头帮助你进入名校的机会真的很<ruby class='highlight-word' data-word='渺茫'>渺茫<rt>miǎománg</rt></ruby>。我希望高考能使很多<ruby class='highlight-word' data-word='寒门'>寒门<rt>hánmén</rt></ruby>孩子有成为富一代的可能，一个人上了大学，改变了这个家庭。也许最终你依然拼不过富二代，但是你可能改变自己家庭的生活。</p>
+                                    `
+                                },
+                                {
+                                    id: "u1-l1-s3", type: "vocabulary", title: "核心词汇与成语 (Từ vựng & Thành ngữ)", icon: "translate",
+                                    items: [
+                                        { word: "富二代", pinyin: "fù'èrdài", type: "danh từ", meaning_vi: "phú nhị đại, con nhà giàu", meaning_zh: "父母拥有大量财富的子女。", usage: "Chỉ thế hệ thứ 2 sinh ra trong gia đình giàu có.", nuance: "Đôi khi mang sắc thái tiêu cực hoặc ganh tị.", examples: [{ zh: "没有高考你拼得过富二代吗？", vi: "Không có thi đại học, làm sao bạn đọ được với phú nhị đại?", py: "Méiyǒu gāokǎo nǐ pīn de guò fù'èrdài ma?" }] },
+                                        { word: "未免", pinyin: "wèimiǎn", type: "phó từ", meaning_vi: "chưa hẳn, e rằng", meaning_zh: "不能不说是（表示不以为然）。", usage: "Đứng trước tính/động từ biểu thị sự đánh giá.", nuance: "Mang sắc thái chủ quan.", examples: [{ zh: "按说这样的说法未免过于绝对。", vi: "Đáng lẽ ra cách nói này e rằng quá tuyệt đối.", py: "Ànshuō zhèyàng de shuōfǎ wèimiǎn guòyú juéduì." }] },
+                                        { word: "尊严", pinyin: "zūnyán", type: "danh từ", meaning_vi: "tôn nghiêm, thể diện", meaning_zh: "可尊敬的地位和身份。", usage: "国家尊严 (tôn nghiêm quốc gia), 人格尊严 (nhân cách).", nuance: "Trang trọng.", examples: [{ zh: "这更是几代中国人对于公平、尊严的梦想。", vi: "Đó càng là giấc mơ về sự công bằng và tôn nghiêm của nhiều thế hệ người Trung Quốc.", py: "Zhè gèng shì jǐ dài zhōngguórén duìyú gōngpíng, zūnyán de mèngxiǎng." }] },
+                                        { word: "历来", pinyin: "lìlái", type: "phó từ", meaning_vi: "xưa nay", meaning_zh: "过去多年（次）以来；从来。", usage: "Dùng trong văn bản trang trọng, truyền thống.", nuance: "Trang trọng hơn '从来'.", examples: [{ zh: "中国历来流传着一句话...", vi: "Trung Quốc xưa nay lưu truyền một câu nói...", py: "Zhōngguó lìlái liúchuán zhe yī jù huà..." }] },
+                                        { word: "匹夫有责", pinyin: "pǐfū yǒu zé", type: "thành ngữ", meaning_vi: "kẻ thất phu cũng có trách nhiệm", meaning_zh: "国家大事，即使是普通老百姓也有责任。", usage: "Đi chung '天下兴亡'.", nuance: "Trang trọng, hô hào lòng yêu nước.", examples: [{ zh: "国家兴亡，匹夫有责。", vi: "Sự hưng vong của đất nước, mỗi người đều có trách nhiệm.", py: "Guójiā xīngwáng, pǐfū yǒu zé." }] },
+                                        { word: "偏偏", pinyin: "piānpiān", type: "phó từ", meaning_vi: "lại cứ, cứ muốn", meaning_zh: "表示故意跟客观要求或现实情况相反。", usage: "Biểu thị sự việc xảy ra trái với dự kiến.", nuance: "Đôi khi thể hiện sự ngoan cố hoặc bất ngờ.", examples: [{ zh: "明明能够去所有的名牌学校，但是偏偏报考了北京广播学院。", vi: "Rõ ràng có thể vào mọi trường danh tiếng, nhưng lại cứ thi vào Học viện Phát thanh Bắc Kinh.", py: "Míngmíng nénggòu qù suǒyǒu de míngpái xuéxiào, dànshì piānpiān bàokǎo le Běijīng guǎngbō xuéyuàn." }] },
+                                        { word: "莫名其妙", pinyin: "mòmíngqímiào", type: "thành ngữ", meaning_vi: "kỳ lạ khó hiểu", meaning_zh: "没有人能说出它的奥妙（道理）。", usage: "Làm vị/trạng ngữ.", nuance: "Sắc thái bực mình/ngạc nhiên.", examples: [{ zh: "她偏偏莫名其妙地报考了北京广播学院。", vi: "Cô ấy lại nộp đơn vào Học viện Phát thanh Bắc Kinh một cách khó hiểu.", py: "Tā piānpiān mòmíngqímiào de bàokǎo le Běijīng guǎngbō xuéyuàn." }] },
+                                        { word: "反倒", pinyin: "fǎndào", type: "phó từ", meaning_vi: "ngược lại, lại", meaning_zh: "反而。", usage: "Chỉ kết quả ngược lại với lẽ thường.", nuance: "Giao tiếp hàng ngày, tự nhiên.", examples: [{ zh: "这反倒说明，大家更多的是挑选自己想去的学校。", vi: "Điều này ngược lại chứng minh rằng mọi người chọn trường mình muốn đi hơn.", py: "Zhè fǎndào shuōmíng, dàjiā gèng duō de shì tiāoxuǎn zìjǐ xiǎng qù de xuéxiào." }] },
+                                        { word: "门槛", pinyin: "ménkǎn", type: "danh từ", meaning_vi: "ngưỡng cửa, tiêu chuẩn", meaning_zh: "比喻进入某范围的标准或条件。", usage: "门槛高 (tiêu chuẩn cao), 设置门槛 (đặt ra tiêu chuẩn).", nuance: "Nghĩa bóng rất phổ biến.", examples: [{ zh: "很多富家子弟费尽心机找人把孩子送到竞争门槛较高的高考名校。", vi: "Nhiều con nhà giàu vắt óc tìm người đưa con vào trường chuyên có ngưỡng cạnh tranh cao.", py: "Hěnduō fùjiā zǐdì fèijìn-xīnjī zhǎo rén bǎ háizi sòng dào jìngzhēng ménkǎn jiào gāo de gāokǎo míngxiào." }] },
+                                        { word: "费尽心机", pinyin: "fèijìn-xīnjī", type: "thành ngữ", meaning_vi: "tốn hết tâm cơ", meaning_zh: "挖空心思，想尽办法。", usage: "Dùng khi cố gắng làm gì đó bằng mọi giá.", nuance: "Thường mang nghĩa tiêu cực (âm mưu, thủ đoạn).", examples: [{ zh: "为了得到这份好工作，他费尽心机。", vi: "Để có được công việc tốt này, anh ta đã tốn hết tâm cơ.", py: "Wèile dédào zhè fèn hǎo gōngzuò, tā fèijìn xīnjī." }] },
+                                        { word: "寒门", pinyin: "hánmén", type: "danh từ", meaning_vi: "nhà nghèo, hàn môn", meaning_zh: "贫困的家庭。", usage: "出身寒门 (xuất thân nghèo khó), 寒门学子 (học trò nghèo).", nuance: "Trang trọng, mang tính văn học.", examples: [{ zh: "我希望高考能使很多寒门孩子有成为富一代的可能。", vi: "Tôi hy vọng kì thi đại học có thể giúp nhiều học sinh nghèo có cơ hội trở thành thế hệ giàu có đầu tiên.", py: "Wǒ xīwàng gāokǎo néng shǐ hěnduō hánmén háizi yǒu chéngwéi fù yīdài de kěnéng." }] }
+                                    ]
+                                },
+                                {
+                                    id: "u1-l1-s4", type: "grammar", title: "语法点解析 (Ngữ pháp)", icon: "brackets-curly",
+                                    items: [
+                                        { structure: "按说……，却……", explanation: "Biểu thị sự nhượng bộ và chuyển ngoặt. '按说' đưa ra quy luật hoặc lẽ thường, '却' đưa ra thực tế trái ngược.", examples: [{ zh: "按说这样的说法未免过于绝对，却是非常现实的话题。", vi: "Theo lý mà nói cách nói như vậy e rằng quá tuyệt đối, nhưng lại là một chủ đề rất thực tế.", py: "Ànshuō zhèyàng de shuōfǎ wèimiǎn guòyú juéduì, què shì fēicháng xiànshí de huàtí." }] },
+                                        { structure: "不只是……，更是……", explanation: "Cấu trúc tăng tiến: 'không chỉ là... mà còn là...'. Nhấn mạnh vế sau quan trọng hơn vế trước.", examples: [{ zh: "这恢复的不只是高考，更是几代中国人对于公平、尊严的梦想。", vi: "Sự khôi phục này không chỉ là kì thi đại học, mà còn là giấc mơ về sự công bằng, tôn nghiêm của mấy thế hệ người TQ.", py: "Zhè huīfù de bù zhǐshì gāokǎo, gèng shì jǐ dài zhōngguórén duìyú gōngpíng, zūnyán de mèngxiǎng." }] },
+                                        { structure: "无论如何……都……", explanation: "Bất luận thế nào... đều... (Biểu thị dù điều kiện có thay đổi thế nào thì kết quả vẫn không đổi).", examples: [{ zh: "无论如何我都做不出任何嘲讽毛坦厂中学的事情。", vi: "Bất luận thế nào tôi cũng không thể làm ra bất cứ chuyện gì chế giễu trường trung học Mao Đản Xưởng.", py: "Wúlùn rúhé wǒ dōu zuò bù chū rènhé cháofěng Máotǎnchǎng zhōngxué de shìqíng." }] }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "u1-l2", title: "课文二：学区房情结怎么破?",
+                            sections: [
+                                {
+                                    id: "u1-l2-s1", type: "pre-reading", title: "课前思考 (Khởi động)", icon: "lightbulb",
+                                    content: [
+                                        "1. 你们国家也有学区房吗？",
+                                        "2. 你们觉得高价买学区房值不值？",
+                                        "3. 学区房存在有合理性吗？政府有无必要出台政策限制学区房？"
+                                    ]
+                                },
+                                {
+                                    id: "u1-l2-s2", type: "text", title: "课文正文 (Bài khóa)", icon: "book-open-text",
+                                    content: `
+                                        <h2 class="text-2xl font-bold font-zh mb-8 text-ink-900 text-center !indent-0">学区房情结怎么破？</h2>
+                                        <p>一到开学季，<ruby class='highlight-word' data-word='学区房'>学区房<rt>xuéqūfáng</rt></ruby>这三个字就变成了人们<ruby class='highlight-word' data-word='茶余饭后'>茶余饭后<rt>cháyú-fànhòu</rt></ruby>的<ruby class='highlight-word' data-word='谈资'>谈资<rt>tánzī</rt></ruby>，关于学区房的新闻也<ruby class='highlight-word' data-word='层出不穷'>层出不穷<rt>céngchū-bùqióng</rt></ruby>，比如某某学校旁边的“老破小”卖出了高出同地区房价不少的价钱。学区房到底是不是中国特色呢？其实<ruby class='highlight-word' data-word='不尽然'>不尽然<rt>bùjìnrán</rt></ruby>，学区房这个概念在十几年前<ruby class='highlight-word' data-word='发源'>发源<rt>fāyuán</rt></ruby>于英美，那个时候它们的教育集团和房地产机构强强<ruby class='highlight-word' data-word='联手'>联手<rt>liánshǒu</rt></ruby>打造了一个又一个学区，吸引了很多高<ruby class='highlight-word' data-word='净值'>净值<rt>jìngzhí</rt></ruby>人群入住，于是把一块块原本很普通的住宅用地变成了教育<ruby class='highlight-word' data-word='圣地'>圣地<rt>shèngdì</rt></ruby>，那中国的学区房和外国的学区房到底有何差别呢？</p>
+                                        <p>国内有省重点、市重点、区重点，这些学校可能十几年前<ruby class='highlight-word' data-word='乃至'>乃至<rt>nǎizhì</rt></ruby>一百年前就有了，一开始这些学校旁边是没有那么多房子的，就因为<ruby class='highlight-word' data-word='师资'>师资<rt>shīzī</rt></ruby>力量<ruby class='highlight-word' data-word='雄厚'>雄厚<rt>xiónghòu</rt></ruby>，使周边的房子<ruby class='highlight-word' data-word='越发'>越发<rt>yuèfā</rt></ruby><ruby class='highlight-word' data-word='吃香'>吃香<rt>chīxiāng</rt></ruby>。中国的学区房是好学区带动了高房价，而外国的学区房是高房价带动了好学区。<ruby class='highlight-word' data-word='何以见得'>何以见得<rt>héyǐjiàndé</rt></ruby>呢？我们<ruby class='highlight-word' data-word='不妨'>不妨<rt>bùfáng</rt></ruby>来看看这些学区房的来历，<ruby class='highlight-word' data-word='众所周知'>众所周知<rt>zhòngsuǒzhōuzhī</rt></ruby>现在太多人想让孩子赢在起跑线上，把孩子送进这些学校读书，于是不停地在所属学区买买买，房价便自然<ruby class='highlight-word' data-word='水涨船高'>水涨船高<rt>shuǐzhǎng-chuángāo</rt></ruby>了。</p>
+                                        <p>那外国呢？外国的公立学校区别在于地理位置，一些学校地处郊区，另一些学校在市区，但其实几乎一模一样。至于师资力量，因为有教师轮换制度，所以<ruby class='highlight-word' data-word='相差无几'>相差无几<rt>xiāngchā-wújǐ</rt></ruby>。那如何<ruby class='highlight-word' data-word='区分'>区分<rt>qūfēn</rt></ruby>好学区和坏学区呢？核心在于生源。那怎么判断生源好不好呢？那就要看旁边是富人多还是穷人多。很多人都深信如果他们的孩子成长在富人堆里，就会比成长在穷人堆里的孩子未来发展好很多，这也就导致一个地区的房价高，富人就多；富人多，学校生源就好，这个学校<ruby class='highlight-word' data-word='自然而然'>自然而然<rt>zìrán'érrán</rt></ruby>就成了好学校了，这就是国外高房价带动了好学区的逻辑。<ruby class='highlight-word' data-word='话又说回来'>话又说回来<rt>huà yòu shuō huílái</rt></ruby>，因为国外是没有户口户籍这个概念的，所以很多人不用在那里买房，只要租房就可以让孩子在这所公立学校就读，所以国外就没有那么多<ruby class='highlight-word' data-word='砸锅卖铁'>砸锅卖铁<rt>záguō-màitiě</rt></ruby>要去买房子的故事了。</p>
+                                        <p>那第二个区别在哪儿呢？第二个区别在于私立学校。在国外，优质的教育资源往往都是集中在私立学校的，而私立学校呢，又是<ruby class='highlight-word' data-word='脱胎'>脱胎<rt>tuōtāi</rt></ruby>于贵族学校的，所以很多富人是习惯直接把孩子送去贵族学校或者是私立学校读书的，这样的一些学校往往都是有宿舍的，学生也是习惯了这种寄宿制度，所以富人也没有必要去买学区房，只要能够负担学费就行了。</p>
+                                        <p>那么国外到底有没有学区房呢？其实也是有的，国外的学区房，真正的学区指的是大学。名牌大学旁边的房子总是不断有人购入，<ruby class='highlight-word' data-word='一则'>一则<rt>yīzé</rt></ruby>是因为优质的大学，往往会吸引更多的优秀学生，然而这些大学没有那么多宿舍，所以很多大学生可能大二就出去租房子了；<ruby class='highlight-word' data-word='二则'>二则<rt>èrzé</rt></ruby>是这些<ruby class='highlight-word' data-word='享有'>享有<rt>xiǎngyǒu</rt></ruby>盛誉的大学，会吸引更多的企业去周边设立分支机构。<ruby class='highlight-word' data-word='如此一来'>如此一来<rt>rúcǐ yīlái</rt></ruby>，工作机会也就增加了，有更多精英群体在那一带工作，所以很多人可能会在那里买房、租房，于是名牌大学周边的房价便相应上涨，这就是真正的学区房了。</p>
+                                    `
+                                },
+                                {
+                                    id: "u1-l2-s3", type: "vocabulary", title: "核心词汇与成语 (Từ vựng & Thành ngữ)", icon: "translate",
+                                    items: [
+                                        { word: "学区房", pinyin: "xuéqūfáng", type: "danh từ", meaning_vi: "nhà gần trường (để có suất học)", meaning_zh: "周边有优质教育资源的居民住房。", usage: "Từ đặc thù chỉ bất động sản quanh trường điểm.", nuance: "Thể hiện áp lực giáo dục và giá bất động sản.", examples: [{ zh: "关于学区房的新闻也层出不穷。", vi: "Những tin tức về nhà gần trường học cũng xuất hiện không ngừng.", py: "Guānyú xuéqūfáng de xīnwén yě céngchū-bùqióng." }] },
+                                        { word: "不尽然", pinyin: "bùjìnrán", type: "cụm từ", meaning_vi: "không hẳn là như vậy", meaning_zh: "不一定是这样；不完全如此。", usage: "Thường đứng độc lập hoặc làm vị ngữ.", nuance: "Khách quan, phản biện nhẹ nhàng.", examples: [{ zh: "学区房到底是不是中国特色呢？其实不尽然。", vi: "Nhà gần trường học rốt cuộc có phải là đặc sắc của TQ không? Thực ra không hẳn như vậy.", py: "Xuéqūfáng dàodǐ shì bú shì zhōngguó tèsè ne? Qíshí bùjìnrán." }] },
+                                        { word: "乃至", pinyin: "nǎizhì", type: "liên từ", meaning_vi: "thậm chí", meaning_zh: "甚至。", usage: "Nối 2 vế câu, biểu thị mức độ tăng tiến.", nuance: "Trang trọng hơn 甚至.", examples: [{ zh: "这些学校可能十几年前乃至一百年前就有了。", vi: "Những trường này có thể 10 mấy năm thậm chí 100 năm trước đã có rồi.", py: "Zhèxiē xuéxiào kěnéng shí jǐ nián qián nǎizhì yī bǎi nián qián jiù yǒu le." }] },
+                                        { word: "雄厚", pinyin: "xiónghòu", type: "tính từ", meaning_vi: "hùng hậu, dồi dào", meaning_zh: "（人力、物力等）充足。", usage: "实力雄厚 (thực lực hùng hậu), 资金雄厚 (vốn dồi dào).", nuance: "Dùng cho tài nguyên, thực lực.", examples: [{ zh: "就因为师资力量雄厚，使周边的房子越发吃香。", vi: "Chính vì lực lượng giáo viên hùng hậu, khiến cho nhà cửa xung quanh ngày càng có giá.", py: "Jiù yīnwèi shīzī lìliàng xiónghòu, shǐ zhōubiān de fángzi yuèfā chīxiāng." }] },
+                                        { word: "吃香", pinyin: "chīxiāng", type: "tính từ", meaning_vi: "có giá, được hoan nghênh", meaning_zh: "受欢迎；受重视。", usage: "Rất phổ biến trong khẩu ngữ.", nuance: "Nghĩa bóng, chỉ sự vật/người đang hot.", examples: [{ zh: "这种产品在市场上很吃香。", vi: "Sản phẩm này trên thị trường rất được hoan nghênh.", py: "Zhè zhǒng chǎnpǐn zài shìchǎng shàng hěn chīxiāng." }] },
+                                        { word: "砸锅卖铁", pinyin: "záguō-màitiě", type: "thành ngữ", meaning_vi: "đập nồi bán sắt (chỉ việc bán hết tài sản)", meaning_zh: "砸了锅去卖废铁。比喻把所有的都拿出来了。", usage: "Làm trạng ngữ hoặc vị ngữ.", nuance: "Cực kì hình tượng, quyết tâm tột độ.", examples: [{ zh: "所以国外就没有那么多砸锅卖铁要去买房子的故事了。", vi: "Cho nên ở nước ngoài không có nhiều câu chuyện bán sống bán chết để mua nhà như vậy.", py: "Suǒyǐ guówài jiù méiyǒu nàme duō záguō-màitiě yào qù mǎi fángzi de gùshì le." }] },
+                                        { word: "层出不穷", pinyin: "céngchū-bùqióng", type: "thành ngữ", meaning_vi: "tầng tầng lớp lớp, xuất hiện không ngừng", meaning_zh: "接连不断地出现，没有穷尽。", usage: "Làm vị ngữ hoặc định ngữ.", nuance: "Mô tả sự việc lặp lại liên tục.", examples: [{ zh: "关于学区房的新闻也层出不穷。", vi: "Tin tức về nhà gần trường điểm xuất hiện không ngừng.", py: "Guānyú xuéqūfáng de xīnwén yě céngchū-bùqióng." }] },
+                                        { word: "水涨船高", pinyin: "shuǐzhǎng-chuángāo", type: "thành ngữ", meaning_vi: "nước lên thuyền lên", meaning_zh: "比喻事物随着它所凭借的基础的提高而增长提高。", usage: "Thường dùng trong kinh tế, giá cả.", nuance: "Tự nhiên, logic tất yếu.", examples: [{ zh: "不停地在所属学区买买买，房价便自然水涨船高了。", vi: "Không ngừng mua mua mua ở khu vực đó, giá nhà tự nhiên cũng nước lên thuyền lên.", py: "Bùtíng de zài suǒshǔ xuéqū mǎi mǎi mǎi, fángjià biàn zìrán shuǐzhǎng-chuángāo le." }] }
+                                    ]
+                                },
+                                {
+                                    id: "u1-l2-s4", type: "grammar", title: "语法点解析 (Ngữ pháp)", icon: "brackets-curly",
+                                    items: [
+                                        { structure: "何以见得", explanation: "Làm sao biết được, làm sao thấy được? Dùng ngữ khí phản vấn, biểu thị dựa vào đâu để kết luận như vậy.", examples: [{ zh: "中国的学区房是好学区带动了高房价...何以见得呢？", vi: "Nhà gần trường ở Trung Quốc là do trường điểm kéo giá nhà lên... Làm sao thấy được điều đó?", py: "Zhōngguó de xuéqūfáng shì hǎo xuéqū dàidòng le gāo fángjià... héyǐjiàndé ne?" }] },
+                                        { structure: "话又说回来", explanation: "Khẩu ngữ. Biểu thị sự chuyển ý hoặc nhìn nhận vấn đề từ góc độ ngược lại (nhưng nói đi cũng phải nói lại).", examples: [{ zh: "话又说回来，因为国外是没有户口户籍这个概念的...", vi: "Nhưng nói đi cũng phải nói lại, bởi vì nước ngoài không có khái niệm hộ khẩu...", py: "Huà yòu shuō huílái, yīnwèi guówài shì méiyǒu hùkǒu hùjí zhège gàiniàn de..." }] },
+                                        { structure: "一则……，二则……", explanation: "Liệt kê các lý do (Thứ nhất là vì... Thứ hai là vì...).", examples: [{ zh: "一则是因为优质的大学往往吸引优秀学生；二则是这些大学会吸引企业...", vi: "Thứ nhất là vì trường ĐH chất lượng thu hút sinh viên giỏi; thứ hai là những trường này thu hút doanh nghiệp...", py: "Yīzé shì yīnwèi yòuzhì de dàxué wǎngwǎng xīyǐn yōuxiù xuéshēng; èrzé shì zhèxiē dàxué huì xīyǐn qǐyè..." }] }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "u1-l3", title: "课文三：“高考移民”动了谁的奶酪?",
+                            sections: [
+                                {
+                                    id: "u1-l3-s1", type: "pre-reading", title: "课前思考 (Khởi động)", icon: "lightbulb",
+                                    content: [
+                                        "1. 什么是“高考移民”？",
+                                        "2. 在你们国家，地区之间的教育水平有很大差异吗？",
+                                        "3. 在大学招生中，存在哪些不公平的现象？"
+                                    ]
+                                },
+                                {
+                                    id: "u1-l3-s2", type: "text", title: "课文正文 (Bài khóa)", icon: "book-open-text",
+                                    content: `
+                                        <h2 class="text-2xl font-bold font-zh mb-8 text-ink-900 text-center !indent-0">“高考移民”动了谁的奶酪？</h2>
+                                        <p>“十年寒窗苦读，一朝金榜题名”，在中国，高考<ruby class='highlight-word' data-word='可谓是'>可谓是<rt>kěwèi shì</rt></ruby>万千学子命运的转折点。为了孩子的未来<ruby class='highlight-word' data-word='前程似锦'>前程似锦<rt>qiánchéng-sìjǐn</rt></ruby>，有些家长开始动起了“歪心思”，<ruby class='highlight-word' data-word='想方设法'>想方设法<rt>xiǎngfāng-shèfǎ</rt></ruby>，甚至<ruby class='highlight-word' data-word='投机取巧'>投机取巧<rt>tóujī-qǔqiǎo</rt></ruby>给孩子搞起了“高考移民”。</p>
+                                        <p>“高考移民”是中国应试教育制度下的奇葩现象。<ruby class='highlight-word' data-word='由于'>由于<rt>yóuyú</rt></ruby>中国幅员辽阔、考生众多，<ruby class='highlight-word' data-word='且'>且<rt>qiě</rt></ruby>各地区之间教育资源分配不均，<ruby class='highlight-word' data-word='加上'>加上<rt>jiāshàng</rt></ruby>现行高招制度的弊端，各省各地区的录取分数线、招生名额、竞争人数和考题难易程度等方面都存在差异。因此，部分考生通过转学或迁移户口到高考分数线相对较低、录取率较高的地区应考，<ruby class='highlight-word' data-word='钻空子'>钻<rt>zuān</rt></ruby>高考政策的空子。</p>
+                                        <p>教育资源不均衡<ruby class='highlight-word' data-word='显而易见'>显而易见<rt>xiǎn'éryìjiàn</rt></ruby>，这种地域性差异主要由高考录取模式——分省录取来决定，有差异便<ruby class='highlight-word' data-word='意味着'>意味着<rt>yìwèizhe</rt></ruby>人员有流动的可能，不然原本在家乡求学的考生，<ruby class='highlight-word' data-word='何苦'>何苦<rt>hékǔ</rt></ruby><ruby class='highlight-word' data-word='舍近求远'>舍近求远<rt>shějìn-qiúyuǎn</rt></ruby>或<ruby class='highlight-word' data-word='背井离乡'>背井离乡<rt>bèijǐng-líxiāng</rt></ruby>奔波到外省考试呢？利用区域分数差来增强高考竞争力，<ruby class='highlight-word' data-word='无非'>无非<rt>wúfēi</rt></ruby>是为了考入更理想的大学。“高考移民”大体分为两类：一是移民到发达地区。多年来，北上广等大城市一直拥有更多的招生名额，如清华大学在北京的招生人数高于四川、江苏、安徽、湖北四个省的招生人数的总和，而北京的人口却不到这四省总人口的1/20；二是移民至欠发达地区。由于自治区的民族优待政策，西藏、新疆、海南等地都拥有较多的招生名额，加之当地人口较少，这样一来，其高考实际录取率<ruby class='highlight-word' data-word='远高于'>远高于<rt>yuǎn gāo yú</rt></ruby>河南、河北等人口大省，而竞争压力小得多。这一制度的本意是避免教育落后地区因教育资源匮乏，而导致学生受教育机会不平等，但它确实给想走捷径的考生<ruby class='highlight-word' data-word='以'>以<rt>yǐ</rt></ruby><ruby class='highlight-word' data-word='可乘之机'>可乘之机<rt>kěchéngzhījī</rt></ruby>。</p>
+                                        <p>每个城市的大学录取名额都有限度，高考移民作为外来者，变更户籍后，凭借自身优势，<ruby class='highlight-word' data-word='插一脚'>插一脚<rt>chā yī jiǎo</rt></ruby>进来抢饭吃，挤占当地人上大学的录取名额，对当地人来说相当不公平。话又说回来，当地人就真的该感觉委屈吗？</p>
+                                        <p>1952年，中国有了“高考”这个词，实行全国统一命题。这种情况持续了42年。2001年，北京文科一本录取线只有454分，山东却高达580分。如果考生的分数是460分，在山东是学渣，但在北京，就是学霸。同样的试卷，同样的分数，只因户籍不同，上的大学便有<ruby class='highlight-word' data-word='天壤之别'>天壤之别<rt>tiānrǎngzhībié</rt></ruby>。当媒体和公众开始讨论并努力解决这一不公平的现象时，部分地区开始实行自主命题。1985年，上海率先拿到高考自主命题权，开始改革，随后，北京等地区也纷纷效仿，这让各地区之间的录取分数线不再具有可比性，因为考卷不一样，山东的460分不等于北京的460分，从而“巧妙”地掩盖了高考录取的不公平。可是独立命题了，教育资源不均衡的现实就改变了吗？</p>
+                                        <p>“不患寡而患不均”，公平是文明社会永恒的诉求。虽然教育部明确表示加强资格审查，严厉打击“高考移民”的行为，但不能否认这一现象背后的诱因是各省份户籍福利差异和机会的不均等，有关部门不能只依靠户籍地来限制此类违规现象，<ruby class='highlight-word' data-word='围追堵截'>围追堵截<rt>wéizhuī-dǔjié</rt></ruby>也只是<ruby class='highlight-word' data-word='治标不治本'>治标不治本<rt>zhìbiāo bù zhìběn</rt></ruby>，那些在高考大省苦读的考生与在资源匮乏地区就读的考生并不会因此<ruby class='highlight-word' data-word='高枕无忧'>高枕无忧<rt>gāozhěnwúyōu</rt></ruby>。眼下的<ruby class='highlight-word' data-word='当务之急'>当务之急<rt>dāngwùzhījí</rt></ruby>还是要尽快深化高考改革，同时缩小地域间教育资源的差距，只有<ruby class='highlight-word' data-word='对症下药'>对症下药<rt>duìzhèng-xiàyào</rt></ruby>从根本上解决问题，才有望终结“高考移民”的怪现象。</p>
+                                    `
+                                },
+                                {
+                                    id: "u1-l3-s3", type: "vocabulary", title: "核心词汇与成语 (Từ vựng & Thành ngữ)", icon: "translate",
+                                    items: [
+                                        { word: "奶酪", pinyin: "nǎilào", type: "danh từ", meaning_vi: "pho mát (nghĩa bóng: lợi ích)", meaning_zh: "一种奶制品，常用来借指某种利益。", usage: "动了谁的奶酪 (động đến lợi ích của ai).", nuance: "Nghĩa bóng, trích từ sách 'Ai lấy miếng pho mát của tôi'.", examples: [{ zh: "“高考移民”动了谁的奶酪？", vi: "Di cư thi đại học động đến lợi ích của ai?", py: "“Gāokǎo yímín” dòng le shuí de nǎilào?" }] },
+                                        { word: "前程似锦", pinyin: "qiánchéng-sìjǐn", type: "thành ngữ", meaning_vi: "tiền đồ xán lạn", meaning_zh: "比喻未来的成就非常辉煌灿烂。", usage: "Thường dùng làm lời chúc hoặc miêu tả tương lai.", nuance: "Rất tích cực, trang trọng.", examples: [{ zh: "为了孩子的未来前程似锦，家长想方设法...", vi: "Vì tương lai tiền đồ xán lạn của con, phụ huynh nghĩ đủ mọi cách...", py: "Wèile háizi de wèilái qiánchéng sìjǐn, jiāzhǎng xiǎngfāng-shèfǎ..." }] },
+                                        { word: "想方设法", pinyin: "xiǎngfāng-shèfǎ", type: "thành ngữ", meaning_vi: "tìm trăm phương ngàn kế", meaning_zh: "想尽一切办法。", usage: "Làm trạng ngữ chỉ phương thức hành động.", nuance: "Trung tính hoặc hơi tiêu cực tùy ngữ cảnh.", examples: [{ zh: "他正在想方设法联络各个部门处理。", vi: "Anh ấy đang nghĩ đủ mọi cách liên lạc các bộ phận để xử lý.", py: "Tā zhèngzài xiǎngfāng-shèfǎ liánluò gège bùmén chǔlǐ." }] },
+                                        { word: "投机取巧", pinyin: "tóujī-qǔqiǎo", type: "thành ngữ", meaning_vi: "đầu cơ trục lợi, khôn lỏi", meaning_zh: "利用时机钻空子，玩弄手法谋取利益。", usage: "Chỉ hành vi không quang minh chính đại.", nuance: "Mang tính chê bai, tiêu cực.", examples: [{ zh: "做学问需要扎扎实实，不允许投机取巧。", vi: "Làm học vấn cần vững vàng thực tế, không cho phép khôn lỏi.", py: "Zuò xuéwèn xūyào zhāzhāshíshí, bù yǔnxǔ tóujī-qǔqiǎo." }] },
+                                        { word: "显而易见", pinyin: "xiǎn'éryìjiàn", type: "thành ngữ", meaning_vi: "rõ rành rành, hiển nhiên", meaning_zh: "指事情或道理很明显，很容易看出来。", usage: "Làm vị ngữ hoặc trạng ngữ.", nuance: "Khẳng định chắc chắn.", examples: [{ zh: "教育资源不均衡显而易见。", vi: "Tài nguyên giáo dục không cân bằng là điều hiển nhiên.", py: "Jiàoyù zīyuán bù jūnhéng xiǎn'éryìjiàn." }] },
+                                        { word: "舍近求远", pinyin: "shějìn-qiúyuǎn", type: "thành ngữ", meaning_vi: "bỏ gần tìm xa", meaning_zh: "放弃近的，追求远的。", usage: "Chỉ hành động đi đường vòng, không thực tế.", nuance: "Thường mang tính phê phán nhẹ hoặc ngạc nhiên.", examples: [{ zh: "何苦舍近求远或背井离乡奔波到外省考试呢？", vi: "Việc gì phải bỏ gần tìm xa hoặc tha hương bôn ba đến tỉnh ngoài thi chứ?", py: "Hékǔ shějìn-qiúyuǎn huò bèijǐng-líxiāng bēnbō dào wàishěng kǎoshì ne?" }] },
+                                        { word: "背井离乡", pinyin: "bèijǐng-líxiāng", type: "thành ngữ", meaning_vi: "tha hương cầu thực, xa quê", meaning_zh: "离开家乡到外地。", usage: "Miêu tả tình cảnh rời quê hương.", nuance: "Thường mang sắc thái buồn, bất đắc dĩ.", examples: [{ zh: "许多人因为贫穷，不得已背井离乡到城里打工。", vi: "Nhiều người vì nghèo khó, vạn bất đắc dĩ phải xa quê lên phố làm thuê.", py: "Xǔduō rén yīnwèi pínqióng, bùdéyǐ bèijǐng-líxiāng dào chénglǐ dǎgōng." }] },
+                                        { word: "天壤之别", pinyin: "tiānrǎngzhībié", type: "thành ngữ", meaning_vi: "khác biệt một trời một vực", meaning_zh: "天上和地下的差别，比喻差别极大。", usage: "Có sự khác biệt quá lớn (有天壤之别).", nuance: "Nhấn mạnh sự tương phản mạnh mẽ.", examples: [{ zh: "同样的试卷，只因户籍不同，上的大学便有天壤之别。", vi: "Cùng đề thi, chỉ vì hộ khẩu khác nhau, trường đại học đỗ vào đã một trời một vực.", py: "Tóngyàng de shìjuàn, zhǐ yīn hùjí bùtóng, shàng de dàxué biàn yǒu tiānrǎngzhībié." }] },
+                                        { word: "治标不治本", pinyin: "zhìbiāo bù zhìběn", type: "thành ngữ", meaning_vi: "chữa ngọn không chữa gốc", meaning_zh: "仅就表面的毛病加以应急处理，而不是从根本上加以治理。", usage: "Đánh giá các giải pháp hời hợt.", nuance: "Phê phán cách giải quyết tạm thời.", examples: [{ zh: "围追堵截也只是治标不治本。", vi: "Có vây ráp ngăn chặn cũng chỉ là chữa ngọn không chữa gốc.", py: "Wéizhuī-dǔjié yě zhǐshì zhìbiāo bù zhìběn." }] },
+                                        { word: "高枕无忧", pinyin: "gāozhěnwúyōu", type: "thành ngữ", meaning_vi: "kê cao gối ngủ (không lo nghĩ)", meaning_zh: "枕着高高的枕头放心睡大觉。形容没有顾虑。", usage: "Chỉ trạng thái an tâm, không còn lo lắng.", nuance: "Có thể dùng khuyên răn (đừng vội cao chăn vô ưu).", examples: [{ zh: "那些在高考大省苦读的考生并不会因此高枕无忧。", vi: "Những học sinh khổ học ở các tỉnh lớn sẽ không vì thế mà được kê cao gối ngủ.", py: "Nàxiē zài gāokǎo dà shěng kǔdú de kǎoshēng bìng bú huì yīncǐ gāozhěnwúyōu." }] },
+                                        { word: "当务之急", pinyin: "dāngwùzhījí", type: "thành ngữ", meaning_vi: "việc cấp bách trước mắt", meaning_zh: "当前应做的事情中最急需办的事。", usage: "Làm chủ ngữ hoặc tân ngữ.", nuance: "Nhấn mạnh sự cấp bách.", examples: [{ zh: "眼下的当务之急还是要尽快深化高考改革。", vi: "Việc cấp bách trước mắt bây giờ vẫn là nhanh chóng đi sâu cải cách thi đại học.", py: "Yǎnxià de dāngwùzhījí háishì yào jìnkuài shēnhuà gāokǎo gǎigé." }] },
+                                        { word: "对症下药", pinyin: "duìzhèng-xiàyào", type: "thành ngữ", meaning_vi: "bắt đúng bệnh kê đúng thuốc", meaning_zh: "针对具体情况，采取相应措施。", usage: "Nghĩa đen (y học) và bóng (giải quyết vấn đề).", nuance: "Tích cực, giải pháp chuẩn xác.", examples: [{ zh: "只有对症下药从根本上解决问题，才有望终结怪现象。", vi: "Chỉ có bắt đúng bệnh kê đúng thuốc giải quyết tận gốc, mới có hi vọng chấm dứt hiện tượng kì lạ này.", py: "Zhǐyǒu duìzhèng-xiàyào cóng gēnběn shàng jiějué wèntí, cái yǒuwàng zhōngjié guài xiànxiàng." }] }
+                                    ]
+                                },
+                                {
+                                    id: "u1-l3-s4", type: "grammar", title: "语法点解析 (Ngữ pháp)", icon: "brackets-curly",
+                                    items: [
+                                        { structure: "可谓（是）", explanation: "Có thể nói là, có thể gọi là ([书]可以说). Thường dùng trong văn viết trang trọng.", examples: [{ zh: "在中国，高考可谓是万千学子命运的转折点。", vi: "Ở Trung Quốc, thi đại học có thể nói là bước ngoặt vận mệnh của hàng vạn học sinh.", py: "Zài Zhōngguó, gāokǎo kěwèi shì wàn qiān xuézǐ mìngyùn de zhuǎnzhédiǎn." }] },
+                                        { structure: "由于……，且……，加上……", explanation: "Liệt kê chồng chất nhiều nguyên nhân (Bởi vì... và... cộng thêm...).", examples: [{ zh: "由于中国幅员辽阔，且资源分配不均，加上高招弊端...", vi: "Bởi vì TQ lãnh thổ rộng lớn, và tài nguyên phân bố không đều, cộng thêm những tệ nạn trong tuyển sinh...", py: "Yóuyú Zhōngguó fúyuán liáokuò, qiě zīyuán fēnpèi bù jūn, jiāshàng gāozhāo bìduān..." }] },
+                                        { structure: "钻……的空子", explanation: "Lợi dụng lỗ hổng, sơ hở để trục lợi.", examples: [{ zh: "部分考生钻高考政策的空子。", vi: "Một bộ phận thí sinh lợi dụng lỗ hổng của chính sách thi đại học.", py: "Bùfèn kǎoshēng zuān gāokǎo zhèngcè de kòngzi." }] },
+                                        { structure: "给……以……", explanation: "Cung cấp, cho... một cái gì đó. (以 = dùng/lấy/đem).", examples: [{ zh: "这确实给想走捷径的考生以可乘之机。", vi: "Điều này quả thực đem lại cơ hội để lợi dụng cho những thí sinh muốn đi đường tắt.", py: "Zhè quèshí gěi xiǎng zǒu jiéjìng de kǎoshēng yǐ kěchéngzhījī." }] }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        const { useState, useEffect, useMemo, useRef, useCallback } = React;
+
+        // --- CUSTOM HOOK: LocalStorage ---
+        function useLocalStorage(key, initialValue) {
+            const [storedValue, setStoredValue] = useState(() => {
+                try {
+                    const item = window.localStorage.getItem(key);
+                    return item ? JSON.parse(item) : initialValue;
+                } catch (error) { return initialValue; }
+            });
+            const setValue = value => {
+                try {
+                    const valueToStore = value instanceof Function ? value(storedValue) : value;
+                    setStoredValue(valueToStore);
+                    window.localStorage.setItem(key, JSON.stringify(valueToStore));
+                } catch (error) { console.error(error); }
+            };
+            return [storedValue, setValue];
+        }
+
+        // --- HELPER: Flatten Vocabulary ---
+        const getAllVocab = () => {
+            let all = [];
+            database.units.forEach(u => u.lessons.forEach(l => l.sections.forEach(s => {
+                if (s.type === 'vocabulary') s.items.forEach(item => all.push({ ...item, unitTitle: u.title, lessonTitle: l.title }));
+            })));
+            return all;
+        };
+        const globalVocab = getAllVocab();
+
+        // --- UI COMPONENTS ---
+        const Icon = ({ name, className }) => <i className={`ph ph-${name} ${className || ''}`}></i>;
+
+        const WordCard = ({ item, mode, isSaved, onToggleSave }) => {
+            const toggleReveal = (e) => {
+                if (mode === 'review') e.currentTarget.classList.toggle('revealed');
+            };
+
+            return (
+                <div className="bg-white border border-teal-100 shadow-sm rounded-xl p-6 hover:shadow-md transition-all relative overflow-hidden group">
+                    <div className="flex flex-col md:flex-row gap-6">
+                        {/* Cột trái: Từ vựng */}
+                        <div className="w-full md:w-1/3 shrink-0 relative">
+                            {/* Nút thả tim (Bookmark) */}
+                            <button 
+                                onClick={() => onToggleSave(item.word)} 
+                                className={`absolute right-0 top-0 p-2 rounded-full transition-colors ${isSaved ? 'text-red-500 bg-red-50 hover:bg-red-100' : 'text-ink-400 hover:bg-ink-100 hover:text-red-400'}`}
+                                title={isSaved ? "Bỏ lưu từ này" : "Lưu vào sổ tay"}
+                            >
+                                <Icon name="heart" className={`text-xl ${isSaved ? 'weight-fill' : ''}`} />
+                            </button>
+
+                            <div className="flex items-baseline gap-3 mb-2 pr-10">
+                                <h3 className="text-4xl font-bold font-zh text-ink-900 tracking-wide">{item.word}</h3>
+                            </div>
+                            <span className={`text-xl text-teal-600 font-medium block mb-3 blur-reveal`} onClick={toggleReveal}>{item.pinyin}</span>
+                            
+                            <span className="inline-block px-2.5 py-1 bg-ink-50 text-ink-600 rounded text-xs font-semibold mb-3 border border-ink-200">{item.type}</span>
+                            <p className={`text-[1.05rem] font-medium text-ink-800 mb-2 blur-reveal`} onClick={toggleReveal}>{item.meaning_vi}</p>
+                            <p className="text-sm text-ink-600 font-zh leading-relaxed bg-ink-50 p-2 rounded">{item.meaning_zh}</p>
+                        </div>
+                        
+                        {/* Cột phải: Ngữ cảnh */}
+                        <div className="w-full md:w-2/3">
+                            <div className="bg-teal-50 rounded-lg p-4 mb-4 border border-teal-100/50">
+                                <h4 className="text-xs font-bold text-teal-700 uppercase mb-2 flex items-center"><Icon name="info" className="mr-1" /> 语境用法</h4>
+                                <p className="text-sm text-ink-700 mb-1"><span className="font-semibold">Cách dùng:</span> {item.usage}</p>
+                                <p className="text-sm text-ink-700"><span className="font-semibold text-teal-700">Sắc thái:</span> {item.nuance}</p>
+                            </div>
+                            <div>
+                                <h4 className="text-xs font-bold text-ink-400 uppercase mb-3 flex items-center"><Icon name="chat-circle-text" className="mr-1" /> 例句</h4>
+                                <ul className="space-y-4">
+                                    {item.examples.map((ex, idx) => (
+                                        <li key={idx} className="pl-3 border-l-2 border-teal-300">
+                                            <p className="font-zh text-ink-900 text-lg mb-1">
+                                                {ex.zh}
+                                            </p>
+                                            <p className={`text-sm text-teal-700 font-medium mb-0.5 blur-reveal`} onClick={toggleReveal}>{ex.py}</p>
+                                            <p className={`text-sm text-ink-600 italic blur-reveal`} onClick={toggleReveal}>{ex.vi}</p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const SectionView = ({ section, mode, onSearchRequest, savedWords, toggleSavedWord }) => {
+            useEffect(() => {
+                document.querySelectorAll('.blur-reveal.revealed').forEach(el => el.classList.remove('revealed'));
+            }, [mode, section.id]);
+
+            const containerRef = useRef(null);
+            useEffect(() => {
+                if (section.type === 'text' && containerRef.current) {
+                    const handleWordClick = (e) => {
+                        const target = e.target.closest('.highlight-word');
+                        if (target && onSearchRequest) onSearchRequest(target.getAttribute('data-word'));
+                    };
+                    containerRef.current.addEventListener('click', handleWordClick);
+                    return () => { if(containerRef.current) containerRef.current.removeEventListener('click', handleWordClick); }
+                }
+            }, [section.id, onSearchRequest]);
+
+            if (section.type === 'pre-reading') {
+                return (
+                    <div className="max-w-3xl mx-auto">
+                        <div className="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-ink-200">
+                            <h2 className="text-2xl font-bold text-ink-900 flex items-center mb-6 pb-4 border-b border-ink-100 font-zh"><Icon name={section.icon} className="text-amber-500 mr-3 weight-fill" /> {section.title}</h2>
+                            <div className="space-y-4">
+                                {section.content.map((q, idx) => (
+                                    <div key={idx} className="flex gap-4 p-4 rounded-xl bg-ink-50 hover:bg-teal-50 transition-colors border border-transparent hover:border-teal-100">
+                                        <div className="text-teal-500 font-bold text-xl mt-0.5">Q.</div>
+                                        <p className="font-zh text-lg text-ink-800 leading-relaxed">{q}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (section.type === 'text') {
+                return (
+                    <div className="max-w-3xl mx-auto" ref={containerRef}>
+                        <div className="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-ink-200 text-content relative">
+                            <div dangerouslySetInnerHTML={{ __html: section.content }} />
+                        </div>
+                    </div>
+                );
+            }
+
+            if (section.type === 'vocabulary') {
+                return (
+                    <div className="max-w-4xl mx-auto">
+                        <div className="flex items-center justify-between mb-8 pb-4 border-b border-ink-200">
+                            <h2 className="text-2xl font-bold text-ink-900 flex items-center"><Icon name={section.icon} className="text-teal-600 mr-3 weight-fill" /> {section.title}</h2>
+                        </div>
+                        <div className="space-y-6">
+                            {section.items.map((item, idx) => (
+                                <WordCard key={idx} item={item} mode={mode} isSaved={savedWords.includes(item.word)} onToggleSave={toggleSavedWord} />
+                            ))}
+                        </div>
+                    </div>
+                );
+            }
+
+            if (section.type === 'grammar') {
+                return (
+                    <div className="max-w-4xl mx-auto">
+                        <div className="mb-8 pb-4 border-b border-ink-200">
+                            <h2 className="text-2xl font-bold text-ink-900 flex items-center"><Icon name={section.icon} className="text-teal-600 mr-3 weight-fill" /> {section.title}</h2>
+                        </div>
+                        <div className="space-y-6">
+                            {section.items.map((item, idx) => (
+                                <div key={idx} className="bg-white border border-ink-200 shadow-sm rounded-xl p-6">
+                                    <h3 className="text-xl font-bold text-teal-700 mb-3 font-zh">{item.structure}</h3>
+                                    <p className="text-ink-700 mb-5 leading-relaxed bg-surface p-4 rounded-lg border border-ink-100">{item.explanation}</p>
+                                    <div className="space-y-4 pl-4 border-l-2 border-teal-300">
+                                        {item.examples.map((ex, i) => (
+                                            <div key={i}>
+                                                <p className="font-zh font-medium text-ink-900 text-[1.05rem] mb-1">{ex.zh}</p>
+                                                <p className={`text-sm text-teal-600 font-medium mb-0.5 blur-reveal`} onClick={(e)=>{if(mode==='review')e.currentTarget.classList.toggle('revealed')}}>{ex.py}</p>
+                                                <p className={`text-sm text-ink-600 blur-reveal`} onClick={(e)=>{if(mode==='review')e.currentTarget.classList.toggle('revealed')}}>{ex.vi}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                );
+            }
+            return null;
+        };
+
+        // --- QUIZ COMPONENT (UPDATED FOR 25 QUESTIONS) ---
+        const QuizModal = ({ onClose, vocabData, updateStats }) => {
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [score, setScore] = useState(0);
+            const [answeredState, setAnsweredState] = useState(null);
+            
+            useEffect(() => {
+                if (vocabData.length < 10) { alert("Cần ít nhất 10 từ vựng để tạo bài kiểm tra tự động."); onClose(); return; }
+                
+                // Shuffle data to pick random words
+                const shuffledVocab = [...vocabData].sort(() => 0.5 - Math.random());
+                const generatedQuestions = [];
+
+                // 1. Generate 10 Câu trắc nghiệm nghĩa (Meaning)
+                for (let i = 0; i < 10 && i < shuffledVocab.length; i++) {
+                    const vocab = shuffledVocab[i];
+                    const wrongOpts = vocabData.filter(v => v.word !== vocab.word).sort(() => 0.5 - Math.random()).slice(0, 3);
+                    const options = [vocab.meaning_vi, ...wrongOpts.map(v => v.meaning_vi)].sort(() => 0.5 - Math.random());
+                    
+                    generatedQuestions.push({
+                        vocab, type: 'meaning', category: 'Trắc nghiệm nghĩa',
+                        text: `Nghĩa của từ <strong class="text-teal-700 font-zh mx-1 text-xl">${vocab.word}</strong> là gì?`,
+                        options: options,
+                        answerIdx: options.indexOf(vocab.meaning_vi)
+                    });
+                }
+
+                // 2. Generate 10 Câu điền từ (Fill in the blank)
+                // Use a different offset or re-shuffle for variety
+                const fillVocab = [...vocabData].sort(() => 0.5 - Math.random());
+                for (let i = 0; i < 10 && i < fillVocab.length; i++) {
+                    const vocab = fillVocab[i];
+                    if(!vocab.examples || vocab.examples.length === 0) continue;
+                    
+                    const exampleSentence = vocab.examples[0].zh;
+                    // Ensure the word actually exists in the sentence
+                    if(!exampleSentence.includes(vocab.word)) continue;
+
+                    const blanked = exampleSentence.replace(vocab.word, " _____ ");
+                    const wrongOpts = vocabData.filter(v => v.word !== vocab.word).sort(() => 0.5 - Math.random()).slice(0, 3);
+                    const options = [vocab.word, ...wrongOpts.map(v => v.word)].sort(() => 0.5 - Math.random());
+
+                    generatedQuestions.push({
+                        vocab, type: 'fill', category: 'Điền từ vào chỗ trống',
+                        text: `Chọn từ thích hợp điền vào chỗ trống:<br><span class="font-zh text-lg block mt-3 p-3 bg-ink-50 rounded border border-ink-200">${blanked}</span>`,
+                        options: options,
+                        answerIdx: options.indexOf(vocab.word)
+                    });
+                }
+
+                // 3. Generate 5 Câu phân biệt từ (Differentiation / Synonym check)
+                const diffVocab = [...vocabData].sort(() => 0.5 - Math.random());
+                for (let i = 0; i < 5 && i < diffVocab.length; i++) {
+                    const vocab = diffVocab[i];
+                    const wrongOpts = vocabData.filter(v => v.word !== vocab.word).sort(() => 0.5 - Math.random()).slice(0, 3);
+                    const options = [vocab.pinyin, ...wrongOpts.map(v => v.pinyin)].sort(() => 0.5 - Math.random());
+
+                    generatedQuestions.push({
+                        vocab, type: 'diff', category: 'Phân biệt cách đọc / Phiên âm',
+                        text: `Phiên âm chính xác của từ <strong class="text-teal-700 font-zh mx-1 text-xl">${vocab.word}</strong> (${vocab.meaning_vi}) là gì?`,
+                        options: options,
+                        answerIdx: options.indexOf(vocab.pinyin)
+                    });
+                }
+
+                setQuestions(generatedQuestions);
+            }, [vocabData, onClose]);
+
+            const handleAnswer = (idx) => {
+                if (answeredState) return;
+                const isCorrect = idx === questions[currentIndex].answerIdx;
+                setAnsweredState({ selectedIdx: idx, isCorrect });
+                if (isCorrect) setScore(s => s + 1);
+            };
+
+            const handleNext = () => {
+                if (currentIndex === questions.length - 1) {
+                    updateStats(score + (answeredState.isCorrect ? 1 : 0), questions.length);
+                }
+                setAnsweredState(null);
+                setCurrentIndex(i => i + 1);
+            };
+
+            if (questions.length === 0) return null;
+            const isFinished = currentIndex >= questions.length;
+
+            return (
+                <div className="fixed inset-0 bg-ink-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+                    <div className="bg-white rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+                        <div className="h-16 px-6 bg-teal-50 border-b border-teal-100 flex items-center justify-between shrink-0">
+                            <h2 className="font-bold text-teal-800 text-lg flex items-center"><Icon name="pencil-simple" className="mr-2" /> Luyện tập HSK Tổng hợp (25 Câu)</h2>
+                            <button onClick={onClose} className="text-ink-400 hover:text-ink-800"><Icon name="x" className="text-xl weight-bold" /></button>
+                        </div>
+                        <div className="p-6 md:p-8 flex-1 overflow-y-auto">
+                            {isFinished ? (
+                                <div className="text-center py-10">
+                                    <Icon name="trophy" className="text-6xl text-amber-400 mb-4 weight-fill mx-auto" />
+                                    <h2 className="text-2xl font-bold text-ink-900 mb-2">Hoàn thành xuất sắc!</h2>
+                                    <p className="text-lg text-ink-600 mb-8">Điểm của bạn: <strong className="text-teal-600 text-2xl">{score}/{questions.length}</strong></p>
+                                    <button onClick={onClose} className="px-6 py-3 bg-teal-600 text-white rounded-xl font-medium hover:bg-teal-700 transition-colors">Đóng cửa sổ</button>
+                                </div>
+                            ) : (
+                                <div>
+                                    <div className="w-full bg-ink-100 rounded-full h-2 mb-2"><div className="bg-teal-500 h-2 rounded-full transition-all duration-300" style={{width: `${(currentIndex / questions.length) * 100}%`}}></div></div>
+                                    <div className="flex justify-between items-center mb-6">
+                                        <p className="text-xs font-bold text-ink-400 uppercase tracking-wide">Câu hỏi {currentIndex + 1} / {questions.length}</p>
+                                        <span className="text-xs font-bold text-teal-600 bg-teal-50 px-2 py-1 rounded border border-teal-100">{questions[currentIndex].category}</span>
+                                    </div>
+                                    <h3 className="text-xl text-ink-900 mb-8 leading-relaxed" dangerouslySetInnerHTML={{__html: questions[currentIndex].text}}></h3>
+                                    <div className="space-y-3">
+                                        {questions[currentIndex].options.map((opt, idx) => {
+                                            let btnClass = "w-full text-left p-4 rounded-xl border-2 font-medium transition-all ";
+                                            if (!answeredState) btnClass += "border-ink-100 hover:border-teal-500 hover:bg-teal-50 text-ink-700";
+                                            else {
+                                                if (idx === questions[currentIndex].answerIdx) btnClass += "border-green-500 bg-green-50 text-green-700";
+                                                else if (idx === answeredState.selectedIdx) btnClass += "border-red-500 bg-red-50 text-red-700";
+                                                else btnClass += "border-ink-100 text-ink-400 opacity-50";
+                                            }
+                                            return <button key={idx} disabled={!!answeredState} onClick={() => handleAnswer(idx)} className={btnClass}><span className={questions[currentIndex].type === 'fill' ? 'font-zh text-lg' : ''}>{opt}</span></button>
+                                        })}
+                                    </div>
+                                    {answeredState && (
+                                        <div className="mt-8 flex justify-end">
+                                            <button onClick={handleNext} className="px-6 py-3 bg-ink-900 text-white rounded-xl font-medium hover:bg-ink-800 transition-colors flex items-center">{currentIndex === questions.length - 1 ? 'Xem kết quả' : 'Tiếp theo'} <Icon name="arrow-right" className="ml-2" /></button>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // --- MAIN APP ---
+        const App = () => {
+            const [sidebarOpen, setSidebarOpen] = useState(false);
+            const [activeSectionId, setActiveSectionId] = useState(database.units[0].lessons[0].sections[0].id);
+            const [learningMode, setLearningMode] = useState('reading');
+            const [searchQuery, setSearchQuery] = useState('');
+            const [quizOpen, setQuizOpen] = useState(false);
+            const [viewingSaved, setViewingSaved] = useState(false);
+
+            // Local Storage States
+            const [savedWords, setSavedWords] = useLocalStorage('hsk_saved_words', []);
+            const [userStats, setUserStats] = useLocalStorage('hsk_user_stats', { testsTaken: 0, totalScore: 0 });
+
+            const toggleSavedWord = useCallback((word) => {
+                setSavedWords(prev => prev.includes(word) ? prev.filter(w => w !== word) : [...prev, word]);
+            }, [setSavedWords]);
+
+            const handleQuizFinish = (score, total) => {
+                setUserStats(prev => ({ testsTaken: prev.testsTaken + 1, totalScore: prev.totalScore + score }));
+            };
+
+            // Derivations
+            const searchResults = useMemo(() => {
+                if (!searchQuery.trim()) return [];
+                const q = searchQuery.toLowerCase().trim();
+                return globalVocab.filter(item => item.word.includes(q) || item.pinyin.toLowerCase().includes(q) || item.meaning_vi.toLowerCase().includes(q));
+            }, [searchQuery]);
+
+            const savedVocabObjects = useMemo(() => globalVocab.filter(v => savedWords.includes(v.word)), [savedWords]);
+
+            let activeSection = null, activeLesson = null, activeUnit = null;
+            database.units.forEach(unit => unit.lessons.forEach(lesson => lesson.sections.forEach(sec => {
+                if (sec.id === activeSectionId) { activeSection = sec; activeLesson = lesson; activeUnit = unit; }
+            })));
+
+            const handleNavClick = (secId) => { setActiveSectionId(secId); setSearchQuery(''); setViewingSaved(false); setSidebarOpen(false); };
+
+            return (
+                <div className={`flex h-screen bg-surface mode-${learningMode}`}>
+                    {sidebarOpen && <div className="fixed inset-0 bg-ink-900/50 z-20 lg:hidden backdrop-blur-sm" onClick={() => setSidebarOpen(false)}></div>}
+
+                    {/* SIDEBAR */}
+                    <aside className={`fixed lg:static inset-y-0 left-0 w-80 bg-white border-r border-ink-200 z-30 transform transition-transform duration-300 flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+                        <div className="h-16 flex items-center justify-between px-6 border-b border-ink-100 shrink-0 bg-white">
+                            <div className="flex items-center"><Icon name="book-bookmark" className="text-teal-600 text-2xl mr-3 weight-fill" /><h1 className="font-bold text-ink-900 text-lg tracking-tight">顶石中文</h1></div>
+                        </div>
+
+                        <div className="p-4 border-b border-ink-100 bg-ink-50 shrink-0">
+                            <div className="relative">
+                                <Icon name="magnifying-glass" className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
+                                <input type="text" value={searchQuery} onChange={(e) => {setSearchQuery(e.target.value); setViewingSaved(false);}} placeholder="Tra cứu từ vựng..." className="w-full pl-9 pr-8 py-2.5 bg-white border border-ink-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all text-ink-900 shadow-sm" />
+                                {searchQuery && <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-700"><Icon name="x-circle" className="text-lg weight-fill" /></button>}
+                            </div>
+                        </div>
+
+                        <div className="flex-1 overflow-y-auto py-4">
+                            {database.units.map(unit => (
+                                <div key={unit.id} className="mb-6">
+                                    <div className="px-6 mb-3 text-xs font-bold text-ink-400 uppercase tracking-wider">{unit.title}</div>
+                                    {unit.lessons.map(lesson => (
+                                        <div key={lesson.id} className="mb-4">
+                                            <div className="px-6 py-2 flex items-start gap-2"><Icon name="folder-open" className="text-ink-400 mt-0.5 text-lg shrink-0 weight-fill" /><h3 className="font-bold text-ink-800 text-sm leading-tight font-zh">{lesson.title}</h3></div>
+                                            <ul className="mt-1 space-y-0.5 relative before:absolute before:left-[1.8rem] before:top-0 before:bottom-0 before:w-px before:bg-ink-100">
+                                                {lesson.sections.map(section => (
+                                                    <li key={section.id} className="relative">
+                                                        <button onClick={() => handleNavClick(section.id)} className={`w-full flex items-center pl-12 pr-6 py-2.5 text-sm transition-all relative ${activeSectionId === section.id && !searchQuery && !viewingSaved ? 'bg-teal-50 text-teal-700 font-semibold' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900'}`}>
+                                                            {activeSectionId === section.id && !searchQuery && !viewingSaved && <div className="absolute left-[1.8rem] top-0 bottom-0 w-0.5 bg-teal-500 z-10"></div>}
+                                                            <Icon name={section.icon} className={`text-base mr-3 ${activeSectionId === section.id && !searchQuery && !viewingSaved ? 'text-teal-600 weight-fill' : 'text-ink-400'}`} />
+                                                            <span className="truncate">{section.title}</span>
+                                                        </button>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    ))}
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Gamification & Personalization Bottom Bar */}
+                        <div className="p-4 border-t border-ink-200 bg-ink-50 shrink-0 space-y-3">
+                            <button onClick={() => {setViewingSaved(true); setSearchQuery(''); setActiveSectionId(null); setSidebarOpen(false);}} className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl border transition-colors ${viewingSaved ? 'bg-red-50 border-red-200 text-red-700' : 'bg-white border-ink-200 text-ink-700 hover:border-red-200 hover:text-red-600'}`}>
+                                <div className="flex items-center text-sm font-medium"><Icon name="heart" className="mr-2 text-lg weight-fill text-red-400" /> Sổ tay từ vựng</div>
+                                <span className="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold">{savedWords.length}</span>
+                            </button>
+                            <div className="flex items-center justify-between px-2 text-xs text-ink-500">
+                                <span><Icon name="medal" className="mr-1 text-amber-500 weight-fill" /> Test: {userStats.testsTaken}</span>
+                                <span>Điểm: {userStats.totalScore}</span>
+                            </div>
+                        </div>
+                    </aside>
+
+                    {/* MAIN CONTENT AREA */}
+                    <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative bg-surface">
+                        <header className="h-16 bg-white border-b border-ink-200 flex items-center justify-between px-4 lg:px-8 shrink-0 shadow-sm z-10">
+                            <div className="flex items-center">
+                                <button className="lg:hidden p-2 -ml-2 mr-2 text-ink-600 rounded-md hover:bg-ink-100" onClick={() => setSidebarOpen(true)}><Icon name="list" className="text-2xl" /></button>
+                                {searchQuery ? (
+                                    <div className="text-sm font-medium text-teal-700 flex items-center bg-teal-50 px-3 py-1.5 rounded-md border border-teal-100"><Icon name="magnifying-glass" className="mr-2" /> Kết quả tìm kiếm</div>
+                                ) : viewingSaved ? (
+                                    <div className="text-sm font-medium text-red-700 flex items-center bg-red-50 px-3 py-1.5 rounded-md border border-red-100"><Icon name="heart" className="mr-2 weight-fill" /> Sổ tay của tôi</div>
+                                ) : (
+                                    <div className="hidden sm:flex items-center text-sm text-ink-500 bg-ink-50 px-3 py-1.5 rounded-md border border-ink-100">
+                                        <span className="truncate max-w-[150px] font-medium">{activeUnit?.title.split(' ')[0]}</span><Icon name="caret-right" className="mx-2 text-xs text-ink-400" /><span className="truncate max-w-[200px] text-ink-700 font-zh">{activeLesson?.title.split('：')[0]}</span>
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="flex gap-2">
+                                <div className="flex bg-ink-100/80 p-1 rounded-lg border border-ink-200">
+                                    <button onClick={() => setLearningMode('reading')} className={`px-3 lg:px-4 py-1.5 text-xs lg:text-sm font-medium rounded-md transition-all flex items-center ${learningMode === 'reading' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500 hover:text-ink-700'}`}>Đọc</button>
+                                    <button onClick={() => setLearningMode('learning')} className={`px-3 lg:px-4 py-1.5 text-xs lg:text-sm font-medium rounded-md transition-all flex items-center ${learningMode === 'learning' ? 'bg-white text-teal-700 shadow-sm border-teal-100' : 'text-ink-500 hover:text-ink-700'}`}>Học</button>
+                                    <button onClick={() => setLearningMode('review')} className={`px-3 lg:px-4 py-1.5 text-xs lg:text-sm font-medium rounded-md transition-all flex items-center ${learningMode === 'review' ? 'bg-white text-amber-600 shadow-sm border-amber-100' : 'text-ink-500 hover:text-ink-700'}`}>Ôn tập</button>
+                                </div>
+                                <button onClick={() => setQuizOpen(true)} className="hidden lg:flex px-4 py-1.5 bg-teal-600 text-white text-sm font-medium rounded-lg hover:bg-teal-700 transition-colors items-center shadow-sm">
+                                    <Icon name="pencil-simple" className="mr-2 text-base" /> Kiểm tra HSK
+                                </button>
+                            </div>
+                        </header>
+
+                        <div className="flex-1 overflow-y-auto p-4 md:p-8 lg:p-12 pb-32">
+                            {searchQuery ? (
+                                <div className="max-w-4xl mx-auto">
+                                    <h2 className="text-xl font-bold text-ink-900 mb-6 pb-4 border-b border-ink-200">Tìm thấy <span className="text-teal-600">{searchResults.length}</span> kết quả cho "{searchQuery}"</h2>
+                                    {searchResults.length > 0 ? (
+                                        <div className="space-y-6">{searchResults.map((item, idx) => <WordCard key={idx} item={item} mode={learningMode} isSaved={savedWords.includes(item.word)} onToggleSave={toggleSavedWord} />)}</div>
+                                    ) : (<div className="text-center py-20 text-ink-400"><Icon name="ghost" className="text-6xl mb-4 weight-fill opacity-50 mx-auto" /><p className="text-lg">Không tìm thấy từ vựng.</p></div>)}
+                                </div>
+                            ) : viewingSaved ? (
+                                <div className="max-w-4xl mx-auto">
+                                    <h2 className="text-xl font-bold text-ink-900 mb-6 pb-4 border-b border-ink-200 flex items-center"><Icon name="heart" className="text-red-500 mr-2 weight-fill" /> Từ vựng đã lưu ({savedVocabObjects.length})</h2>
+                                    {savedVocabObjects.length > 0 ? (
+                                        <div className="space-y-6">{savedVocabObjects.map((item, idx) => <WordCard key={idx} item={item} mode={learningMode} isSaved={true} onToggleSave={toggleSavedWord} />)}</div>
+                                    ) : (<div className="text-center py-20 text-ink-400"><Icon name="bookmark-simple" className="text-6xl mb-4 weight-light opacity-50 mx-auto" /><p className="text-lg">Bạn chưa lưu từ vựng nào.</p></div>)}
+                                </div>
+                            ) : (
+                                activeSection ? (
+                                    <SectionView section={activeSection} mode={learningMode} onSearchRequest={setSearchQuery} savedWords={savedWords} toggleSavedWord={toggleSavedWord} />
+                                ) : (<div className="h-full flex items-center justify-center text-ink-400">Chọn một mục từ menu</div>)
+                            )}
+                        </div>
+                    </main>
+
+                    {quizOpen && <QuizModal vocabData={globalVocab} onClose={() => setQuizOpen(false)} updateStats={handleQuizFinish} />}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
